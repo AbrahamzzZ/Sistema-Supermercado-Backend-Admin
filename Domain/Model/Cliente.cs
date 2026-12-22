@@ -20,9 +20,6 @@ public class Cliente : EntidadAuditable, IEliminable
 
     public string? Correo_Electronico { get; set; }
 
-    /// <summary>Alias de compatibilidad: la columna FECHA_REGISTRO pasó a ser FECHA_CREACION (auditoría).</summary>
-    [NotMapped]
-    public DateTime? Fecha_Registro => FechaCreacion;
 
     [JsonIgnore]
     public bool Eliminado { get; set; }
