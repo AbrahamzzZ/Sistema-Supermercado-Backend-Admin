@@ -24,9 +24,6 @@ public class Oferta : EntidadAuditable, IEliminable
 
     public bool? Estado { get; set; }
 
-    /// <summary>Alias de compatibilidad: el JSON de la API mantiene "fecha_Creacion".</summary>
-    [NotMapped]
-    public DateTime? Fecha_Creacion => FechaCreacion;
 
     [JsonIgnore]
     public bool Eliminado { get; set; }

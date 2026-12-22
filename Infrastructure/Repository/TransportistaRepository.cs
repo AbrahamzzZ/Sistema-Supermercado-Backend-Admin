@@ -64,7 +64,7 @@ namespace Infrastructure.Repository
                         Cedula = reader.GetString(4),
                         Telefono = reader.GetString(5),
                         Correo_Electronico = reader.GetString(6),
-                        Imagen = imagen,
+                        Foto = imagen,
                         Estado = reader.GetBoolean(8)
                     }));
                 }
@@ -102,7 +102,7 @@ namespace Infrastructure.Repository
                 new SqlParameter("@Cedula", transportista.Cedula ?? (object)DBNull.Value),
                 new SqlParameter("@Telefono", transportista.Telefono ?? (object)DBNull.Value),
                 new SqlParameter("@Correo_Electronico", transportista.Correo_Electronico ?? (object)DBNull.Value),
-                new SqlParameter("@Imagen", SqlDbType.VarBinary, -1) { Value = transportista.Imagen ?? (object)DBNull.Value },
+                new SqlParameter("@Imagen", SqlDbType.VarBinary, -1) { Value = transportista.Foto ?? (object)DBNull.Value },
                 new SqlParameter("@Estado", transportista.Estado ?? (object)DBNull.Value),
                 new SqlParameter("@Id_Usuario_Creacion", _currentUser.IdUsuario.ComoParametro())
             );
@@ -120,7 +120,7 @@ namespace Infrastructure.Repository
                 new SqlParameter("@Cedula", transportista.Cedula ?? (object)DBNull.Value),
                 new SqlParameter("@Telefono", transportista.Telefono ?? (object)DBNull.Value),
                 new SqlParameter("@Correo_Electronico", transportista.Correo_Electronico ?? (object)DBNull.Value),
-                new SqlParameter("@Imagen", SqlDbType.VarBinary, -1) { Value = transportista.Imagen ?? (object)DBNull.Value },
+                new SqlParameter("@Imagen", SqlDbType.VarBinary, -1) { Value = transportista.Foto ?? (object)DBNull.Value },
                 new SqlParameter("@Estado", transportista.Estado ?? (object)DBNull.Value),
                 new SqlParameter("@Id_Usuario_Modificacion", _currentUser.IdUsuario.ComoParametro())
             );
@@ -137,13 +137,17 @@ namespace Infrastructure.Repository
 
         private static void ConvertirImagen(Transportista transportista)
         {
+            // "foto": "" llega como arreglo vacío: no borrar la imagen guardada
+            if (transportista.Foto is { Length: 0 })
+                transportista.Foto = null;
+
             if (string.IsNullOrWhiteSpace(transportista.ImagenBase64))
                 return;
 
             if (transportista.ImagenBase64.Contains(','))
                 transportista.ImagenBase64 = transportista.ImagenBase64.Split(',')[1];
 
-            transportista.Imagen = Convert.FromBase64String(transportista.ImagenBase64);
+            transportista.Foto = Convert.FromBase64String(transportista.ImagenBase64);
         }
     }
 }

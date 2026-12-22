@@ -22,9 +22,6 @@ public class Proveedor : EntidadAuditable, IEliminable
 
     public bool? Estado { get; set; }
 
-    /// <summary>Alias de compatibilidad: la columna FECHA_REGISTRO pasó a ser FECHA_CREACION (auditoría).</summary>
-    [NotMapped]
-    public DateTime? Fecha_Registro => FechaCreacion;
 
     [JsonIgnore]
     public bool Eliminado { get; set; }

@@ -63,7 +63,7 @@ namespace Infrastructure.Services
             if (inventario == null)
                 return false;
 
-            var inventarioPorProducto = inventario.ToDictionary(item => item.IdProducto);
+            var inventarioPorProducto = inventario.ToDictionary(item => item.Id_Producto);
             foreach (var producto in productos)
             {
                 if (!inventarioPorProducto.TryGetValue(producto.Id_Producto, out var datos))
@@ -73,8 +73,8 @@ namespace Infrastructure.Services
                 }
 
                 producto.Stock = datos.Stock;
-                producto.PrecioCompra = datos.PrecioCompra;
-                producto.PrecioVenta = datos.PrecioVenta;
+                producto.Precio_Compra = datos.Precio_Compra;
+                producto.Precio_Venta = datos.Precio_Venta;
             }
 
             return true;

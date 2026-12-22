@@ -243,7 +243,7 @@ namespace Infrastructure.Services
                     var stocks = await _microservicios.ObtenerStocksAsync();
                     if (stocks == null) return null;
 
-                    var stockPorProducto = stocks.ToDictionary(s => s.IdProducto, s => s.Stock);
+                    var stockPorProducto = stocks.ToDictionary(s => s.Id_Producto, s => s.Stock);
                     return string.Join("\n", productos.Select(p => $"{p.Value}: {stockPorProducto.GetValueOrDefault(p.Key)} unidades en stock"));
                 }
 

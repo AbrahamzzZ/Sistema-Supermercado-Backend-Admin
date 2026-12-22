@@ -31,7 +31,7 @@ namespace Domain.Context.Configuration
                 .HasMaxLength(50)
                 .HasColumnName("CORREO_ELECTRONICO");
             builder.Property(e => e.Estado).HasColumnName("ESTADO");
-            builder.Property(e => e.Imagen).HasColumnName("IMAGEN");
+            builder.Property(e => e.Foto).HasColumnName("IMAGEN");
             builder.Property(e => e.Nombres)
                 .HasMaxLength(30)
                 .IsUnicode(false)
