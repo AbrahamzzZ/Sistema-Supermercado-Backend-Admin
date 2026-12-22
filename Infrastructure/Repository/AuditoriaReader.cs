@@ -3,9 +3,6 @@ using System.Data.Common;
 
 namespace Infrastructure.Repository
 {
-    /// <summary>
-    /// Lee las columnas de auditoría por nombre (no por posición) en los SP de paginación leídos con DbDataReader.
-    /// </summary>
     internal static class AuditoriaReader
     {
         public static T LeerAuditoria<T>(this DbDataReader reader, T entidad) where T : EntidadAuditable
@@ -24,7 +21,6 @@ namespace Infrastructure.Repository
             return reader.IsDBNull(ordinal) ? null : reader.GetInt32(ordinal);
         }
 
-        /// <summary>Valor para un SqlParameter: el id del usuario o DBNull si no hay usuario autenticado.</summary>
         public static object ComoParametro(this int? idUsuario) => (object?)idUsuario ?? DBNull.Value;
     }
 }
