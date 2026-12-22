@@ -10,11 +10,11 @@ namespace Infrastructure.Repository
     {
         public static T LeerAuditoria<T>(this DbDataReader reader, T entidad) where T : EntidadAuditable
         {
-            entidad.IdUsuarioCreacion = LeerIntNullable(reader, "ID_USUARIO_CREACION");
-            entidad.FechaCreacion = reader.GetDateTime(reader.GetOrdinal("FECHA_CREACION"));
-            entidad.IdUsuarioModificacion = LeerIntNullable(reader, "ID_USUARIO_MODIFICACION");
+            entidad.Usuario_Creacion = LeerIntNullable(reader, "ID_USUARIO_CREACION");
+            entidad.Fecha_Creacion = reader.GetDateTime(reader.GetOrdinal("FECHA_CREACION"));
+            entidad.Usuario_Modificacion = LeerIntNullable(reader, "ID_USUARIO_MODIFICACION");
             var ordinalModificacion = reader.GetOrdinal("FECHA_MODIFICACION");
-            entidad.FechaModificacion = reader.IsDBNull(ordinalModificacion) ? null : reader.GetDateTime(ordinalModificacion);
+            entidad.Fecha_Modificacion = reader.IsDBNull(ordinalModificacion) ? null : reader.GetDateTime(ordinalModificacion);
             return entidad;
         }
 
