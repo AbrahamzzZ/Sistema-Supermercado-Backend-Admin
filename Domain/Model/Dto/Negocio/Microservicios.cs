@@ -13,12 +13,13 @@ namespace Domain.Model.Dto.Negocio
         public int Cantidad { get; set; }
     }
 
+    // Lo devuelve Inventory (GET /inventory/ProductoStock); mismos nombres que su ProductoStockDto
     public class StockProducto
     {
-        public int IdProducto { get; set; }
+        public int Id_Producto { get; set; }
         public int Stock { get; set; }
-        public decimal? PrecioCompra { get; set; }
-        public decimal? PrecioVenta { get; set; }
+        public decimal? Precio_Compra { get; set; }
+        public decimal? Precio_Venta { get; set; }
     }
 
     public class UsuarioNombre
