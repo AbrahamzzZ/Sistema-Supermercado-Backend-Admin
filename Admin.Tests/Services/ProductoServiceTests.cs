@@ -21,7 +21,7 @@ namespace Admin.Tests.Services
             var microservicios = new Mock<IMicroserviciosApiClient>();
             microservicios.Setup(m => m.ObtenerStocksAsync()).ReturnsAsync(new List<StockProducto>
             {
-                new() { IdProducto = 7, Stock = 24, PrecioCompra = 1.25m, PrecioVenta = 1.75m }
+                new() { Id_Producto = 7, Stock = 24, Precio_Compra = 1.25m, Precio_Venta = 1.75m }
             });
             var service = new ProductoService(
                 repository.Object,
@@ -33,8 +33,8 @@ namespace Admin.Tests.Services
 
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(24, result.Data![0].Stock);
-            Assert.AreEqual(1.25m, result.Data[0].PrecioCompra);
-            Assert.AreEqual(1.75m, result.Data[0].PrecioVenta);
+            Assert.AreEqual(1.25m, result.Data[0].Precio_Compra);
+            Assert.AreEqual(1.75m, result.Data[0].Precio_Venta);
         }
 
         [TestMethod]
@@ -61,8 +61,8 @@ namespace Admin.Tests.Services
 
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(0, result.Data!.Items[0].Stock);
-            Assert.IsNull(result.Data.Items[0].PrecioCompra);
-            Assert.IsNull(result.Data.Items[0].PrecioVenta);
+            Assert.IsNull(result.Data.Items[0].Precio_Compra);
+            Assert.IsNull(result.Data.Items[0].Precio_Venta);
         }
 
         [TestMethod]

@@ -85,7 +85,7 @@ namespace Admin.Tests.Services
             _repositorio.Setup(r => r.ObtenerProductosActivosAsync())
                 .ReturnsAsync(new Dictionary<int, string> { [1] = "Arroz", [2] = "Azúcar" });
             _microservicios.Setup(m => m.ObtenerStocksAsync())
-                .ReturnsAsync(new List<StockProducto> { new() { IdProducto = 1, Stock = 12 } });
+                .ReturnsAsync(new List<StockProducto> { new() { Id_Producto = 1, Stock = 12 } });
 
             var resultado = await _servicio.AnalisisIA("¿Qué productos tienen poco stock?");
 
