@@ -13,8 +13,8 @@ namespace Domain.Model.Dto
         public string? Pais_Origen { get; set; }
         public bool? Estado { get; set; }
         public int Stock { get; set; }
-        public decimal? PrecioCompra { get; set; }
-        public decimal? PrecioVenta { get; set; }
+        public decimal? Precio_Compra { get; set; }
+        public decimal? Precio_Venta { get; set; }
         [NotMapped]
         public int TotalCount { get; set; }
     }
